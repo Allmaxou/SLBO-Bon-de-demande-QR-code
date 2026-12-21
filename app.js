@@ -1,4 +1,16 @@
-const DEFAULT_DOCUMENT_ID = "11";
+const DEFAULT_DOCUMENT_ID = "12";
+
+const DOCUMENTS = {
+  "12": {
+    title: "Bon de demande 12",
+    scanCode: "SLBO_V12",
+    version: "12",
+    deployedAt: "2026-01-01",
+    updatedAt: "2026-10-28",
+    formUrl: "https://docs.google.com/forms/d/e/1FAIpQLSeXivN6hTNKUAm4Ndn8sf7jbESYNhTgTKLOusiykeP3eLQxJg/viewform?usp=send_form"
+  }
+};
+
 
 const titleElement = document.querySelector("#document-title");
 const scanCodeElement = document.querySelector("#scan-code");
@@ -70,31 +82,19 @@ function displayDocument(documentData, id) {
   showError(`Le formulaire du document ${id} n'est pas configuré.`);
 }
 
-async function loadDocument() {
+function loadDocument() {
   const id = getDocumentId();
+  const documentData = DOCUMENTS[id];
 
-  try {
-    const response = await fetch("data.json", { cache: "no-cache" });
-    if (!response.ok) {
-      throw new Error(`Impossible de charger la configuration (${response.status}).`);
-    }
-
-    const documents = await response.json();
-    const documentData = documents[id];
-
-    if (!documentData) {
-      titleElement.textContent = "Document introuvable";
-      showError(`Le document demandé (${id}) n'existe pas. Vérifiez le QR code ou contactez l'établissement.`);
-      return;
-    }
-
-    displayDocument(documentData, id);
-    document.title = `${documentData.title} | Établissement`;
-  } catch (error) {
-    titleElement.textContent = "Service momentanément indisponible";
-    showError("La configuration du document n'a pas pu être chargée. Réessayez dans quelques instants.");
-    console.error(error);
+  if (!documentData) {
+    titleElement.textContent = "Document introuvable";
+    showError(`Le document demandé (${id}) n'existe pas. Vérifiez le QR code ou contactez l'établissement.`);
+    return;
   }
+
+  displayDocument(documentData, id);
+  document.title = `${documentData.title} | Établissement`;
 }
+
 
 loadDocument();
