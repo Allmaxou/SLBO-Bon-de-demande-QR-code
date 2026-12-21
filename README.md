@@ -10,14 +10,11 @@ Le QR code ouvre la page avec deux paramètres :
 - `doc` : identifiant de la version du document ;
 - `side` : côté du document scanné, avec la valeur `recto` ou `verso`.
 
-La page charge ensuite les informations de la version demandée depuis
-[`data.json`](./data.json).
-
 La référence affichée indique le document, le côté scanné et la date de
 déploiement, par exemple :
 
 ```text
-SLBO_V11_recto 2026-01-01
+SLBO_V12_recto 2026-01-01
 ```
 
 Si le paramètre `side` est absent ou invalide, aucun suffixe de côté n'est
@@ -36,8 +33,6 @@ py -m http.server 8000
 
 Ouvrir ensuite l'une des URLs suivantes dans un navigateur :
 
-- [Document 11 - recto](http://localhost:8000/?doc=11&side=recto)
-- [Document 11 - verso](http://localhost:8000/?doc=11&side=verso)
 - [Document 12 - recto](http://localhost:8000/?doc=12&side=recto)
 - [Document 12 - verso](http://localhost:8000/?doc=12&side=verso)
 
@@ -79,6 +74,5 @@ Le paramètre `doc=13` permettra alors d'accéder à cette nouvelle version.
 
 - [`index.html`](./index.html) : structure de la page ;
 - [`app.js`](./app.js) : lecture des paramètres et chargement des données ;
-- [`data.json`](./data.json) : configuration des documents et formulaires ;
 - [`styles.css`](./styles.css) : mise en forme ;
 - [`clinique-saint-luc-logo.png`](./clinique-saint-luc-logo.png) : logo affiché.
